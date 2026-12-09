@@ -36,7 +36,7 @@ export const projects: Project[] = [
     summary: "Your Android phone, on your Mac — with no account and no cloud.",
     meta: "Shipped · Google Play & macOS · Mar 2026 – Present",
     points: [
-      "Free Android + macOS app; the devices talk directly and encrypted over Wi-Fi and Bluetooth LE, switching between them on their own.",
+      "Free Android + macOS app; the devices talk directly and encrypted over your own Wi-Fi, with Bluetooth LE as the backup.",
       "Notifications with replies, calls (including WhatsApp), file and folder transfer, clipboard sync, the phone as a Mac webcam and a walk-away lock.",
       "Run end to end: Play releases and in-app billing, notarised Mac builds with auto-updates, the website and launch.",
     ],
@@ -90,7 +90,9 @@ export const projects: Project[] = [
 
 /** Newest first. Short and factual. */
 export const updates: { date: string; text: string; tag?: string }[] = [
+  { date: "Dec 2026", text: "Released PingDrop 1.5.4 — Pro is now confirmed with Google Play by PingDrop’s own server, so a modified copy can’t switch it on." },
   { date: "Nov 2026", text: "Trying out a few other app ideas on the side.", tag: "Ongoing" },
+  { date: "Nov 2026", text: "Released PingDrop 1.5.3 — Wi-Fi first with Bluetooth as the backup, so everything works with Bluetooth off, and it reconnects on its own after sleep." },
   { date: "Nov 2026", text: "Launched PingDrop on Product Hunt." },
   { date: "Oct 2026", text: "Released PingDrop 1.5 on Google Play and for Mac — walk-away lock, calls with any phone app, a desktop widget and Siri." },
   { date: "Aug 2026", text: "Built PolicyMind AI, a RAG assistant that cites the exact page it answers from." },

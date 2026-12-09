@@ -266,8 +266,8 @@ export const caseStudies: CaseStudy[] = [
       "Jetpack Compose",
       "Swift",
       "SwiftUI",
-      "Bluetooth LE",
       "Wi-Fi TCP",
+      "Bluetooth LE",
       "AES-256-GCM",
     ],
     links: [
@@ -276,39 +276,39 @@ export const caseStudies: CaseStudy[] = [
       { label: "Download for Mac", href: "https://github.com/Neerajreddyapi/Pingdrop/releases/latest/download/PingDrop.dmg" },
     ],
     outcome:
-      "Live on Google Play and as a notarised Mac app. Notifications, calls, clipboard and files move between an Android phone and a Mac with no server in the middle — over Bluetooth LE when that is all there is, over Wi-Fi when speed matters, switching between them without dropping the session.",
+      "Live on Google Play and as a notarised Mac app. Notifications, calls, clipboard and files move between an Android phone and a Mac with no server in the middle — over your own Wi-Fi, with Bluetooth LE taking over when Wi-Fi isn't there.",
     tldr: [
-      "Two transports, one session: Bluetooth LE for presence and small messages, Wi-Fi TCP for throughput, with automatic handover.",
-      "AES-256-GCM on the wire; nothing leaves the local network and there is no account to sign into.",
+      "Wi-Fi first, Bluetooth LE as the backup: the phone holds one lasting connection to the Mac, and the Mac's messages come back down it, acknowledged and in order.",
+      "AES-256-GCM on the wire; your messages never leave the local network and there is no account to sign into.",
       "Notification mirroring with replies, calls (including WhatsApp), clipboard sync, file and folder transfer, the phone as a Mac webcam, a walk-away lock, a desktop widget and Siri Shortcuts.",
-      "Shipped and run end to end: Play releases and in-app billing, notarised Mac builds with in-app auto-updates, the website and the launch.",
+      "Shipped and run end to end: Play releases and in-app billing (with a server-signed Pro pass since 1.5.4), notarised Mac builds with in-app auto-updates, the website and the Product Hunt launch.",
     ],
     problem:
       "Every existing answer to this routes your notifications through somebody's server. That is a real privacy cost and a real dependency — the feature stops working when the company does. Building it peer-to-peer removes both, but replaces them with a harder engineering problem: without a server there is no stable rendezvous point, so the two devices have to find each other, agree on a transport, and survive that transport disappearing mid-session.",
     constraints: [
       "No cloud, no account, no relay — the two devices must find each other on their own.",
-      "Bluetooth LE has tiny MTUs and low throughput; Wi-Fi is fast but not always the same network.",
+      "Wi-Fi is fast but not always there; Bluetooth LE is nearly always there but has tiny MTUs and low throughput.",
       "Two entirely different platform APIs, and neither can be a thin port of the other.",
       "A phone in a pocket sleeps aggressively — the connection must be assumed dead and recoverable, not persistent.",
     ],
     architecture: {
       nodes: [
         { id: "and", label: "Android", sub: "Kotlin service" },
-        { id: "ble", label: "Bluetooth LE", sub: "discovery + control" },
-        { id: "pick", label: "Transport selection", sub: "same network?" },
-        { id: "tcp", label: "Wi-Fi TCP", sub: "bulk payloads" },
+        { id: "tcp", label: "Wi-Fi TCP", sub: "one lasting, two-way link" },
+        { id: "pick", label: "Link check", sub: "Wi-Fi down?" },
+        { id: "ble", label: "Bluetooth LE", sub: "backup path" },
         { id: "crypt", label: "AES-256-GCM", sub: "shared session key" },
         { id: "mac", label: "macOS", sub: "Swift menu-bar app" },
       ],
       caption:
-        "BLE never stops running — it is the control channel that decides whether the Wi-Fi channel is worth opening.",
+        "Since 1.5.3, Wi-Fi carries everything, Mac-to-phone messages included; Bluetooth LE only carries the session when Wi-Fi isn't there.",
     },
     decisions: [
       {
-        decision: "Keep both transports live rather than picking one at connect time.",
+        decision: "Wi-Fi first over one lasting connection, with Bluetooth LE as the backup.",
         alternatives:
-          "Negotiate a single transport on connect and reconnect from scratch on failure.",
-        why: "BLE is reliable and cheap but slow; Wi-Fi is fast but disappears when either device changes network. Treating BLE as a permanent control channel means the session survives Wi-Fi vanishing — the devices stay aware of each other and re-open the fast path when it returns, instead of dropping to a cold reconnect.",
+          "Bluetooth LE as the always-on control channel with Wi-Fi only for bulk payloads — PingDrop's own design until 1.5.3.",
+        why: "With Bluetooth as the control channel, everything the Mac asked of the phone — answering a call, sending the clipboard, ringing the phone — needed Bluetooth on and in range, even with both devices on the same Wi-Fi. Now the Mac's messages travel back down the connection the phone already holds open, each one acknowledged and sent in order with one retry, so everything works with Bluetooth off and Bluetooth is there for when Wi-Fi isn't.",
       },
       {
         decision: "AES-256-GCM rather than encrypting only the payload body.",
@@ -324,7 +324,7 @@ export const caseStudies: CaseStudy[] = [
     broke: [
       {
         what: "Reconnection was the hard part, not connection. A phone that sleeps, moves out of range, or switches Wi-Fi leaves the Mac holding a socket that looks alive and is not.",
-        fix: "Persistent reconnection driven by the BLE channel rather than by TCP timeouts — BLE presence is the source of truth for whether the peer exists, and the TCP session is treated as disposable.",
+        fix: "Treat every connection as disposable. A link the Mac closes is reopened at once without re-sending anything, a 5-second check watches it during a call, and opening the lid brings Wi-Fi back on its own, with or without Bluetooth.",
       },
       {
         what: "Notification mirroring without filtering is unusable. Every Android notification arriving on the Mac is noise, not a feature.",
