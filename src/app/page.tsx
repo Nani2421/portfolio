@@ -77,7 +77,7 @@ export default function Home() {
       {/* ---- Apps ------------------------------------------------------- */}
       <section id="apps" className="py-12">
         <Heading>Apps</Heading>
-        <p className="mt-2 text-[15px] text-muted">Apps designed, built and published by me.</p>
+        <p className="mt-2 text-[15px] text-muted">Apps designed, built and published.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {apps.map((a) => (
             <article key={a.name} className="flex flex-col rounded-md border border-line bg-surface p-5">
