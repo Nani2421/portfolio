@@ -90,9 +90,9 @@ export const projects: Project[] = [
 
 /** Newest first. Short and factual. */
 export const updates: { date: string; text: string; tag?: string }[] = [
-  { date: "Dec 2026", text: "Released PingDrop 1.5.4 — Pro is now confirmed with Google Play by PingDrop’s own server, so a modified copy can’t switch it on." },
+  { date: "Dec 2026", text: "Released PingDrop 1.5.4 on 1 December." },
   { date: "Nov 2026", text: "Trying out a few other app ideas on the side.", tag: "Ongoing" },
-  { date: "Nov 2026", text: "Released PingDrop 1.5.3 — Wi-Fi first with Bluetooth as the backup, so everything works with Bluetooth off, and it reconnects on its own after sleep." },
+  { date: "Nov 2026", text: "Released PingDrop 1.5.3 on 16 November." },
   { date: "Nov 2026", text: "Launched PingDrop on Product Hunt." },
   { date: "Oct 2026", text: "Released PingDrop 1.5 on Google Play and for Mac — walk-away lock, calls with any phone app, a desktop widget and Siri." },
   { date: "Aug 2026", text: "Built PolicyMind AI, a RAG assistant that cites the exact page it answers from." },
