@@ -12,8 +12,8 @@ import ThemeToggle from "./ThemeToggle";
  * One row: section links on the left, Résumé, then icon links on the right.
  * It stays at the top while scrolling, and the blue dot slides under the link
  * for whichever home-page section is in view — or under Projects on the
- * project pages. On phones Résumé drops out of the row (it is in the hero and
- * footer) so the rest fit.
+ * project pages. On phones Home and Résumé drop out of the row (Résumé is in
+ * the hero and footer) so the rest fit.
  */
 
 export default function Nav() {
@@ -50,7 +50,7 @@ export default function Nav() {
   // Centre the dot under the active link. Measured, so it works at any width.
   useLayoutEffect(() => {
     const el = links.current[active];
-    setDot(el ? { x: el.offsetLeft + el.offsetWidth / 2, show: true } : (d) => ({ ...d, show: false }));
+    setDot(el && el.offsetWidth ? { x: el.offsetLeft + el.offsetWidth / 2, show: true } : (d) => ({ ...d, show: false }));
   }, [active]);
 
   return (
@@ -64,7 +64,7 @@ export default function Nav() {
                 links.current[l.section] = el;
               }}
               href={onHome && l.section === "#projects" ? "#projects" : l.href}
-              className={`shrink-0 px-1 py-2 transition-colors ${active === l.section ? "text-fg" : "text-muted hover:text-fg"}`}
+              className={`shrink-0 px-1 py-2 transition-colors ${l.section === "#home" ? "hidden sm:block" : ""} ${active === l.section ? "text-fg" : "text-muted hover:text-fg"}`}
             >
               {l.label}
             </Link>

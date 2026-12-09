@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import {
+  apps,
   certifications,
   education,
   leadership,
@@ -71,6 +72,40 @@ export default function Home() {
           priority
           className="order-first aspect-[4/5] w-full max-w-[220px] rounded-sm object-cover object-[50%_40%] md:order-none md:max-w-[360px] md:justify-self-end"
         />
+      </section>
+
+      {/* ---- Apps ------------------------------------------------------- */}
+      <section id="apps" className="py-12">
+        <Heading>Apps</Heading>
+        <p className="mt-2 text-[15px] text-muted">Apps I’ve designed, built and published on my own.</p>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {apps.map((a) => (
+            <article key={a.name} className="flex flex-col rounded-md border border-line bg-surface p-5">
+              <div className="flex items-center gap-3.5">
+                <Image src={a.icon} alt="" width={56} height={56} className="h-14 w-14 rounded-[13px]" />
+                <div>
+                  <h3 className="text-[18px] font-medium">{a.name}</h3>
+                  <p className="text-[13px] text-faint">{a.platforms}</p>
+                </div>
+              </div>
+              <p className="mt-4 text-[15px] font-medium">{a.tagline}</p>
+              <p className="mt-2 flex-1 text-[14px] leading-relaxed text-muted">{a.description}</p>
+              {a.launched && <p className="mt-4 text-[13px] text-faint">{a.launched}</p>}
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
+                {a.caseStudy && (
+                  <Link href={a.caseStudy} className="link font-medium text-accent">
+                    Case study →
+                  </Link>
+                )}
+                {a.links.map((l) => (
+                  <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="link inline-flex items-center gap-1">
+                    {l.label} <ArrowUpRight size={13} />
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       {/* ---- Projects --------------------------------------------------- */}

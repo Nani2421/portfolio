@@ -89,10 +89,70 @@ export const projects: Project[] = [
 ];
 
 /** Newest first. Short and factual. */
+export type App = {
+  name: string;
+  /** Square icon in public/apps/, shown with rounded corners. */
+  icon: string;
+  tagline: string;
+  description: string;
+  platforms: string;
+  /** Where and when it went live; left out when the date isn't on record. */
+  launched?: string;
+  /** A case study on this site, if there is one. */
+  caseStudy?: string;
+  links: { label: string; href: string }[];
+};
+
+export const apps: App[] = [
+  {
+    name: "PingDrop",
+    icon: "/apps/pingdrop.png",
+    tagline: "Your Android phone, on your Mac.",
+    description:
+      "Notifications with replies, calls, clipboard and files move between an Android phone and a Mac over your own Wi-Fi, encrypted, with no account and no cloud.",
+    platforms: "Android · macOS",
+    launched: "On Google Play and for Mac",
+    caseStudy: "/projects/pingdrop",
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.app.pingdrop" },
+      { label: "Mac", href: "https://github.com/Neerajreddyapi/Pingdrop/releases/latest/download/PingDrop.dmg" },
+      { label: "Website", href: "https://getpingdrop.vercel.app" },
+    ],
+  },
+  {
+    name: "Chroma Flow",
+    icon: "/apps/chromaflow.png",
+    tagline: "Swirl living color with your fingertips.",
+    description:
+      "A fluid art app: touch the screen and glowing ink swirls, curls and fades under your fingers. Ten styles, your own colors, symmetry and tilt-to-pour. No ads, no permissions, works offline.",
+    platforms: "Android · iPhone · iPad",
+    launched: "App Store, 21 Nov 2026 · Google Play, 2 Dec 2026",
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/app/id6835167619" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.neerajreddy.chromaflow" },
+      { label: "Website", href: "https://chromaflow.vercel.app" },
+      { label: "GitHub", href: "https://github.com/Neerajreddyapi/ChromaFlow" },
+    ],
+  },
+  {
+    name: "Glide Pad",
+    icon: "/apps/glidepad.png",
+    tagline: "Your phone as a trackpad and keyboard.",
+    description:
+      "Turns an Android phone into a Bluetooth trackpad and keyboard for a Mac, Windows PC, Chromebook, iPad or smart TV, with gestures, shortcuts and media keys set up for each. Nothing to install on the other device.",
+    platforms: "Android",
+    launched: "Google Play, 2 Dec 2026",
+    links: [
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.neerajreddy.glidepad" },
+      { label: "Website", href: "https://glidepad.vercel.app" },
+      { label: "GitHub", href: "https://github.com/Neerajreddyapi/GlidePad" },
+    ],
+  },
+];
+
 export const updates: { date: string; text: string; tag?: string }[] = [
-  { date: "Dec 2026", text: "Released PingDrop 1.5.4 on 1 December." },
-  { date: "Nov 2026", text: "Trying out a few other app ideas on the side.", tag: "Ongoing" },
-  { date: "Nov 2026", text: "Released PingDrop 1.5.3 on 16 November." },
+  { date: "Dec 2026", text: "Launched Chroma Flow and Glide Pad on Google Play on 2 December." },
+  { date: "Nov 2026", text: "Launched Chroma Flow on the App Store on 21 November." },
   { date: "Nov 2026", text: "Launched PingDrop on Product Hunt." },
   { date: "Oct 2026", text: "Released PingDrop 1.5 on Google Play and for Mac — walk-away lock, calls with any phone app, a desktop widget and Siri." },
   { date: "Aug 2026", text: "Built PolicyMind AI, a RAG assistant that cites the exact page it answers from." },
@@ -147,6 +207,7 @@ export const certifications = [
 /** `href` is where the link goes; `section` is the home-page section it lights up for. */
 export const navLinks = [
   { href: "/#home", section: "#home", label: "Home" },
+  { href: "/#apps", section: "#apps", label: "Apps" },
   { href: "/projects", section: "#projects", label: "Projects" },
   { href: "/#updates", section: "#updates", label: "Updates" },
   { href: "/#skills", section: "#skills", label: "Skills" },
