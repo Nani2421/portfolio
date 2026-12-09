@@ -12,8 +12,8 @@ import ThemeToggle from "./ThemeToggle";
  * One row: section links on the left, Résumé, then icon links on the right.
  * It stays at the top while scrolling, and the blue dot slides under the link
  * for whichever home-page section is in view — or under Projects on the
- * project pages. On phones Home and Résumé drop out of the row (Résumé is in
- * the hero and footer) so the rest fit.
+ * project pages. On phones Résumé drops out of the row (it is in the hero and
+ * footer) and the links get a little smaller, so the rest fit.
  */
 
 export default function Nav() {
@@ -55,8 +55,8 @@ export default function Nav() {
 
   return (
     <header className="sticky top-0 z-50 bg-page/90 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-3 px-5 sm:gap-6">
-        <nav className="relative -mx-1 flex items-center gap-0.5 overflow-x-auto text-[14px] sm:gap-4 sm:text-[15px]">
+      <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-2 px-5 sm:gap-6">
+        <nav className="relative -mx-1 flex items-center overflow-x-auto text-[13px] sm:gap-4 sm:text-[15px]">
           {navLinks.map((l) => (
             <Link
               key={l.href}
@@ -64,7 +64,7 @@ export default function Nav() {
                 links.current[l.section] = el;
               }}
               href={onHome && l.section === "#projects" ? "#projects" : l.href}
-              className={`shrink-0 px-1 py-2 transition-colors ${l.section === "#home" ? "hidden sm:block" : ""} ${active === l.section ? "text-fg" : "text-muted hover:text-fg"}`}
+              className={`shrink-0 px-[5px] py-2 transition-colors sm:px-1 ${active === l.section ? "text-fg" : "text-muted hover:text-fg"}`}
             >
               {l.label}
             </Link>
