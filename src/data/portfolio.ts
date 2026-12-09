@@ -151,7 +151,8 @@ export const apps: App[] = [
 ];
 
 export const updates: { date: string; text: string; tag?: string }[] = [
-  { date: "Dec 2026", text: "Launched Chroma Flow and Glide Pad on Google Play on 2 December." },
+  { date: "Dec 2026", text: "Launched Glide Pad on Google Play on 2 December." },
+  { date: "Dec 2026", text: "Launched Chroma Flow on Google Play on 2 December." },
   { date: "Nov 2026", text: "Launched Chroma Flow on the App Store on 21 November." },
   { date: "Nov 2026", text: "Launched PingDrop on Product Hunt." },
   { date: "Oct 2026", text: "Released PingDrop 1.5 on Google Play and for Mac — walk-away lock, calls with any phone app, a desktop widget and Siri." },
