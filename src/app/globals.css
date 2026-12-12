@@ -191,7 +191,7 @@ body {
 }
 
 /* ============================================================================
-   Idea cards (IdeaCard.tsx): plain until hovered — or, on phones, until the
+   Idea bars (IdeaCard.tsx): logo, name and description until hovered — or, on phones, until the
    card sits mid-screen (data-active) — then they take on the idea's own
    colors, logo and ticker belt. Each card sets --idea-bg / -fg / -accent.
    ========================================================================= */
@@ -231,16 +231,13 @@ body {
   color: var(--idea-accent);
 }
 
-/* The logo pops in, then keeps turning. */
+/* The logo is always there; on hover it grows a little and keeps turning. */
 .idea-logo {
-  opacity: 0;
-  transform: scale(0.3) rotate(-120deg);
-  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .idea:hover .idea-logo,
 .idea[data-active] .idea-logo {
-  opacity: 1;
-  transform: none;
+  transform: scale(1.12);
 }
 .idea-spin {
   transform-box: fill-box;

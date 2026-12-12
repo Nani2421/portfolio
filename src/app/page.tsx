@@ -168,7 +168,7 @@ export default function Home() {
       <section id="ideas" className="py-12">
         <Heading>Ideas</Heading>
         <p className="mt-2 text-[15px] text-muted">Concepts I’m exploring, each with a live demo.</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid gap-4">
           {ideas.map((idea) => (
             <IdeaCard key={idea.slug} idea={idea} />
           ))}

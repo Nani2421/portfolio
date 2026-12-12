@@ -16,8 +16,9 @@ const themes: Record<
 };
 
 /**
- * An idea card: plain until hovered, then it takes on the idea's own look —
- * its colors, its logo spinning in and its ticker belt (styles under .idea in
+ * An idea, as a full-width bar: logo, name and description until hovered,
+ * then it takes on the idea's own look — its colors, its logo spinning and
+ * its ticker belt (styles under .idea in
  * globals.css). Phones have no hover, so there the card lights up while it
  * sits in the middle of the screen.
  */
@@ -45,18 +46,20 @@ export default function IdeaCard({ idea }: { idea: Idea }) {
       target="_blank"
       rel="noopener noreferrer"
       data-active={inView || undefined}
-      className="idea group relative flex min-h-[230px] flex-col overflow-hidden rounded-md border border-line bg-surface p-5 pb-14"
+      className="idea group relative flex items-start gap-4 overflow-hidden rounded-md border border-line bg-surface p-5 pb-14 sm:gap-5"
       style={{ "--idea-bg": bg, "--idea-fg": fg, "--idea-accent": accent } as React.CSSProperties}
     >
-      <Mark className="idea-logo absolute right-5 top-5 h-9 w-9" />
-      <h3 className="idea-name pr-12 text-[18px] font-medium">
-        {base}
-        {split && <span className="idea-accent">{accentSuffix}</span>}
-      </h3>
-      <p className="idea-muted mt-2 flex-1 text-[14px] leading-relaxed text-muted">{idea.description}</p>
-      <p className="idea-muted mt-4 flex items-center gap-1 text-[13px] text-faint">
-        {idea.meta} <ArrowUpRight size={13} />
-      </p>
+      <Mark className="idea-logo mt-0.5 h-10 w-10 shrink-0" />
+      <div className="min-w-0 flex-1">
+        <h3 className="idea-name text-[18px] font-medium">
+          {base}
+          {split && <span className="idea-accent">{accentSuffix}</span>}
+        </h3>
+        <p className="idea-muted mt-1.5 text-[14px] leading-relaxed text-muted">{idea.description}</p>
+        <p className="idea-muted mt-3 flex items-center gap-1 text-[13px] text-faint">
+          {idea.meta} <ArrowUpRight size={13} />
+        </p>
+      </div>
       <div aria-hidden="true" className={`idea-belt ${anton.className}`}>
         <div className="idea-belt-track">
           {Array.from({ length: 10 }, (_, i) => (
