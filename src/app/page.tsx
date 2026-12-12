@@ -167,7 +167,7 @@ export default function Home() {
       {/* ---- Ideas ------------------------------------------------------ */}
       <section id="ideas" className="py-12">
         <Heading>Ideas</Heading>
-        <p className="mt-2 text-[15px] text-muted">Ideas I’m exploring.</p>
+        <p className="mt-2 text-[15px] text-muted">Some of my ideas.</p>
         <div className="mt-8 grid gap-4">
           {ideas.map((idea) => (
             <IdeaCard key={idea.slug} idea={idea} />
