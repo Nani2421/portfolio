@@ -189,3 +189,105 @@ body {
 .pill:hover {
   background: var(--color-chip-hover);
 }
+
+/* ============================================================================
+   Idea cards (IdeaCard.tsx): plain until hovered — or, on phones, until the
+   card sits mid-screen (data-active) — then they take on the idea's own
+   colors, logo and ticker belt. Each card sets --idea-bg / -fg / -accent.
+   ========================================================================= */
+
+.idea {
+  transition: background-color 0.5s ease, color 0.5s ease, border-color 0.5s ease, transform 0.5s ease,
+    box-shadow 0.5s ease;
+}
+.idea:hover,
+.idea[data-active] {
+  background: var(--idea-bg);
+  color: var(--idea-fg);
+  border-color: transparent;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.45);
+}
+.idea .idea-muted {
+  transition: color 0.5s ease;
+}
+.idea:hover .idea-muted,
+.idea[data-active] .idea-muted {
+  color: color-mix(in srgb, var(--idea-fg) 72%, transparent);
+}
+.idea-name {
+  transition: letter-spacing 0.5s ease;
+}
+.idea:hover .idea-name,
+.idea[data-active] .idea-name {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+.idea-accent {
+  transition: color 0.5s ease;
+}
+.idea:hover .idea-accent,
+.idea[data-active] .idea-accent {
+  color: var(--idea-accent);
+}
+
+/* The logo pops in, then keeps turning. */
+.idea-logo {
+  opacity: 0;
+  transform: scale(0.3) rotate(-120deg);
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.idea:hover .idea-logo,
+.idea[data-active] .idea-logo {
+  opacity: 1;
+  transform: none;
+}
+.idea-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.idea:hover .idea-logo .idea-spin,
+.idea[data-active] .idea-logo .idea-spin {
+  animation: art-spin 6s linear infinite;
+}
+
+/* The ticker belt slides up from the bottom edge and runs. */
+.idea-belt {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  overflow: hidden;
+  padding: 7px 0 5px;
+  border-top: 2px solid var(--idea-fg);
+  background: var(--idea-bg);
+  color: var(--idea-fg);
+  font-size: 17px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  transform: translateY(101%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.idea:hover .idea-belt,
+.idea[data-active] .idea-belt {
+  transform: none;
+}
+.idea-belt-track {
+  display: flex;
+  width: max-content;
+  animation: idea-marquee 12s linear infinite;
+  animation-play-state: paused;
+}
+.idea:hover .idea-belt-track,
+.idea[data-active] .idea-belt-track {
+  animation-play-state: running;
+}
+@keyframes idea-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idea, .idea-logo, .idea-belt { transition: none; }
+  .idea:hover, .idea[data-active] { transform: none; }
+  .idea .idea-spin, .idea-belt-track { animation: none !important; }
+}

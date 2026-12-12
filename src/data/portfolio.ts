@@ -150,6 +150,26 @@ export const apps: App[] = [
   },
 ];
 
+export type Idea = {
+  /** Picks the idea's logo and colors in IdeaCard. */
+  slug: "orderai";
+  name: string;
+  description: string;
+  meta: string;
+  href: string;
+};
+
+export const ideas: Idea[] = [
+  {
+    slug: "orderai",
+    name: "Order.ai",
+    description:
+      "Restaurants take pickup orders on WhatsApp. Order.ai turns each chat into a kitchen ticket, suggests extras from the menu and sends the pickup alert back to the same chat.",
+    meta: "Concept · Interactive demo",
+    href: "https://order-ai-demo.vercel.app",
+  },
+];
+
 export const updates: { date: string; text: string; tag?: string }[] = [
   { date: "Dec 2026", text: "Launched Chroma Flow and Glide Pad on Google Play on 2 December." },
   { date: "Nov 2026", text: "Launched Chroma Flow on the App Store on 21 November." },
@@ -209,6 +229,7 @@ export const navLinks = [
   { href: "/#home", section: "#home", label: "Home" },
   { href: "/#apps", section: "#apps", label: "Apps" },
   { href: "/projects", section: "#projects", label: "Projects" },
+  { href: "/#ideas", section: "#ideas", label: "Ideas" },
   { href: "/#updates", section: "#updates", label: "Updates" },
   { href: "/#skills", section: "#skills", label: "Skills" },
   { href: "/#about", section: "#about", label: "About" },

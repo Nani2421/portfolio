@@ -3,6 +3,7 @@ import {
   apps,
   certifications,
   education,
+  ideas,
   leadership,
   profile,
   projects,
@@ -10,6 +11,7 @@ import {
   updates,
 } from "@/data/portfolio";
 import ProjectPoster from "@/components/ProjectPoster";
+import IdeaCard from "@/components/IdeaCard";
 import SunMoon from "@/components/SunMoon";
 import Image from "next/image";
 import Link from "next/link";
@@ -159,6 +161,17 @@ export default function Home() {
             All projects &amp; case studies <ArrowRight size={14} />
           </Link>
           <p className="text-[14px] text-muted">How each one works, the decisions behind it and what broke.</p>
+        </div>
+      </section>
+
+      {/* ---- Ideas ------------------------------------------------------ */}
+      <section id="ideas" className="py-12">
+        <Heading>Ideas</Heading>
+        <p className="mt-2 text-[15px] text-muted">Concepts I’m exploring, each with a live demo.</p>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {ideas.map((idea) => (
+            <IdeaCard key={idea.slug} idea={idea} />
+          ))}
         </div>
       </section>
 

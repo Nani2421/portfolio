@@ -12,8 +12,8 @@ import ThemeToggle from "./ThemeToggle";
  * One row: section links on the left, Résumé, then icon links on the right.
  * It stays at the top while scrolling, and the blue dot slides under the link
  * for whichever home-page section is in view — or under Projects on the
- * project pages. On phones Résumé drops out of the row (it is in the hero and
- * footer) and the links get a little smaller, so the rest fit.
+ * project pages. On phones Ideas and Résumé drop out of the row (Résumé is in
+ * the hero and footer) and the links get a little smaller, so the rest fit.
  */
 
 export default function Nav() {
@@ -64,7 +64,7 @@ export default function Nav() {
                 links.current[l.section] = el;
               }}
               href={onHome && l.section === "#projects" ? "#projects" : l.href}
-              className={`shrink-0 px-[5px] py-2 transition-colors sm:px-1 ${active === l.section ? "text-fg" : "text-muted hover:text-fg"}`}
+              className={`shrink-0 px-[5px] py-2 transition-colors sm:px-1 ${l.section === "#ideas" ? "hidden sm:block" : ""} ${active === l.section ? "text-fg" : "text-muted hover:text-fg"}`}
             >
               {l.label}
             </Link>
